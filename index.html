@@ -1,1 +1,622 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>VIP CLUB | Бонусы и Топ Игры</title>
+    <style>
+        :root {
+            --bg-deep: #0b0718;
+            --card-glass: rgba(24, 18, 48, 0.82);
+            --card-border: rgba(139, 92, 246, 0.28);
+            --text-main: #ffffff;
+            --text-muted: #b3b0cc;
+        }
 
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            background-color: var(--bg-deep);
+            background-image:
+                radial-gradient(circle at 15% 10%, rgba(168, 85, 247, 0.25) 0%, transparent 45%),
+                radial-gradient(circle at 85% 25%, rgba(0, 210, 255, 0.18) 0%, transparent 45%),
+                radial-gradient(circle at 50% 60%, rgba(236, 72, 153, 0.14) 0%, transparent 50%),
+                radial-gradient(circle at 80% 90%, rgba(16, 185, 129, 0.14) 0%, transparent 45%);
+            background-attachment: fixed;
+            color: var(--text-main);
+            display: flex;
+            justify-content: center;
+            min-height: 100vh;
+            padding: 14px 12px 28px 12px;
+        }
+
+        .wrapper {
+            width: 100%;
+            max-width: 480px;
+            display: flex;
+            flex-direction: column;
+            gap: 13px;
+        }
+
+        /* --- VPN Предупреждение --- */
+        .vpn-warning {
+            position: relative;
+            background: linear-gradient(90deg, rgba(245, 158, 11, 0.16), rgba(180, 83, 9, 0.14));
+            border: 1px solid rgba(251, 191, 36, 0.65);
+            border-radius: 14px;
+            padding: 12px 14px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 8px;
+            font-size: 12px;
+            font-weight: 700;
+            box-shadow: 0 0 18px rgba(245, 158, 11, 0.2), inset 0 1px 0 rgba(255, 237, 213, 0.25);
+        }
+
+        .vpn-left {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            color: #fde047;
+        }
+
+        .vpn-right {
+            text-transform: uppercase;
+            text-decoration: underline;
+            text-underline-offset: 3px;
+            color: #ffffff;
+            font-size: 11px;
+            font-weight: 800;
+            letter-spacing: 0.6px;
+            white-space: nowrap;
+        }
+
+        /* --- Карточка Telegram Клуба --- */
+        .tg-card {
+            position: relative;
+            background: linear-gradient(135deg, rgba(35, 24, 72, 0.9), rgba(20, 16, 44, 0.88));
+            border: 1px solid rgba(129, 140, 248, 0.42);
+            border-radius: 18px;
+            padding: 14px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35), 0 0 20px rgba(99, 102, 241, 0.16), inset 0 1px 0 rgba(255, 255, 255, 0.12);
+            overflow: hidden;
+        }
+
+        .tg-card::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 20%;
+            right: 20%;
+            height: 2px;
+            background: linear-gradient(90deg, transparent, rgba(56, 189, 248, 0.8), transparent);
+            pointer-events: none;
+        }
+
+        .tg-left {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            min-width: 0;
+        }
+
+        .tg-icon {
+            width: 50px;
+            height: 50px;
+            border-radius: 14px;
+            background: linear-gradient(135deg, #3b1d6c, #1e2952);
+            border: 1.5px solid rgba(232, 121, 249, 0.75);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 26px;
+            flex-shrink: 0;
+            box-shadow: 0 0 16px rgba(217, 70, 239, 0.45), inset 0 0 10px rgba(250, 204, 21, 0.25);
+        }
+
+        .tg-info {
+            display: flex;
+            flex-direction: column;
+            gap: 3px;
+            min-width: 0;
+        }
+
+        .tg-title-row {
+            display: flex;
+            align-items: center;
+            gap: 7px;
+            flex-wrap: wrap;
+        }
+
+        .tg-name {
+            font-size: 16px;
+            font-weight: 800;
+            letter-spacing: 0.3px;
+        }
+
+        .badge-club {
+            background: rgba(249, 115, 22, 0.18);
+            border: 1px solid rgba(251, 146, 60, 0.65);
+            color: #fdba74;
+            font-size: 9px;
+            font-weight: 800;
+            padding: 2px 7px;
+            border-radius: 6px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .tg-subtext {
+            font-size: 11.5px;
+            color: var(--text-muted);
+            line-height: 1.32;
+        }
+
+        .btn-blue {
+            background: linear-gradient(180deg, #38bdf8 0%, #2563eb 100%);
+            color: #ffffff;
+            text-decoration: none;
+            font-size: 13px;
+            font-weight: 800;
+            padding: 11px 18px;
+            border-radius: 12px;
+            white-space: nowrap;
+            flex-shrink: 0;
+            box-shadow: 0 0 18px rgba(56, 189, 248, 0.55), inset 0 1px 1px rgba(255, 255, 255, 0.45);
+            transition: transform 0.12s ease, filter 0.15s ease;
+            display: inline-block;
+        }
+
+        .btn-blue:active {
+            transform: scale(0.95);
+            filter: brightness(1.1);
+        }
+
+        /* --- Блок Промокода --- */
+        .promo-section {
+            position: relative;
+            background: linear-gradient(135deg, rgba(76, 29, 149, 0.55), rgba(30, 20, 68, 0.85));
+            border: 1px solid rgba(192, 132, 252, 0.5);
+            border-radius: 18px;
+            padding: 16px 14px 18px 14px;
+            text-align: center;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 12px;
+            box-shadow: 0 10px 28px rgba(0, 0, 0, 0.35), 0 0 26px rgba(168, 85, 247, 0.25), inset 0 1px 0 rgba(255, 255, 255, 0.18);
+            overflow: hidden;
+        }
+
+        .promo-section::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 15%;
+            right: 15%;
+            height: 2px;
+            background: linear-gradient(90deg, transparent, #e879f9, #fde047, transparent);
+            pointer-events: none;
+        }
+
+        .promo-label {
+            font-size: 14px;
+            font-weight: 800;
+            color: #ffffff;
+            line-height: 1.3;
+        }
+
+        .promo-highlight {
+            color: #fde047;
+            text-shadow: 0 0 10px rgba(253, 224, 71, 0.55);
+        }
+
+        .promo-btn {
+            width: 84%;
+            background: linear-gradient(180deg, #fef08a 0%, #facc15 30%, #f59e0b 75%, #d97706 100%);
+            color: #1f1200;
+            font-size: 18px;
+            font-weight: 900;
+            letter-spacing: 1.2px;
+            padding: 13px 16px;
+            border-radius: 14px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            border: 1.5px solid #fef9c3;
+            cursor: pointer;
+            box-shadow: 0 0 24px rgba(245, 158, 11, 0.65), 0 4px 12px rgba(0, 0, 0, 0.35), inset 0 1px 2px rgba(255, 255, 255, 0.75);
+            transition: transform 0.12s ease, filter 0.15s ease;
+        }
+
+        .promo-btn:active {
+            transform: scale(0.96);
+            filter: brightness(1.06);
+        }
+
+        /* --- Заголовок секции --- */
+        .section-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 4px 4px 0 4px;
+            margin-top: 2px;
+        }
+
+        .sec-title {
+            font-size: 13px;
+            font-weight: 800;
+            color: #f3f4f6;
+            letter-spacing: 0.7px;
+            text-transform: uppercase;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .sec-badge {
+            font-size: 12px;
+            color: #34d399;
+            font-weight: 800;
+            letter-spacing: 0.4px;
+            text-shadow: 0 0 10px rgba(52, 211, 153, 0.55);
+        }
+
+        /* --- Список игр --- */
+        .games-list {
+            display: flex;
+            flex-direction: column;
+            gap: 11px;
+        }
+
+        .game-row {
+            position: relative;
+            background: var(--card-glass);
+            border: 1px solid var(--card-border);
+            border-radius: 16px;
+            padding: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            text-decoration: none;
+            color: inherit;
+            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.3), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+            transition: transform 0.12s ease, border-color 0.2s ease;
+            overflow: hidden;
+        }
+
+        .game-row:active {
+            transform: scale(0.985);
+            border-color: rgba(52, 211, 153, 0.6);
+        }
+
+        .game-row::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 18%;
+            right: 18%;
+            height: 1.5px;
+            opacity: 0.75;
+            pointer-events: none;
+        }
+
+        .glow-cyan::after { background: linear-gradient(90deg, transparent, #22d3ee, transparent); }
+        .glow-gold::after { background: linear-gradient(90deg, transparent, #facc15, transparent); }
+        .glow-pink::after { background: linear-gradient(90deg, transparent, #e879f9, transparent); }
+
+        .game-left {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            flex: 1;
+            min-width: 0;
+        }
+
+        .game-img-wrap {
+            width: 54px;
+            height: 54px;
+            border-radius: 14px;
+            overflow: hidden;
+            flex-shrink: 0;
+            background-color: #161230;
+            border: 1.5px solid rgba(255, 255, 255, 0.2);
+            box-shadow: 0 0 12px rgba(139, 92, 246, 0.3);
+        }
+
+        .game-img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+
+        .game-info {
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+            min-width: 0;
+        }
+
+        .game-title-row {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            flex-wrap: wrap;
+        }
+
+        .game-title {
+            font-size: 15px;
+            font-weight: 800;
+            color: #ffffff;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .badge-tag {
+            font-size: 9px;
+            font-weight: 800;
+            padding: 2px 6px;
+            border-radius: 6px;
+            text-transform: uppercase;
+            letter-spacing: 0.4px;
+        }
+
+        .badge-fire {
+            background: rgba(239, 68, 68, 0.2);
+            border: 1px solid rgba(248, 113, 113, 0.7);
+            color: #fca5a5;
+        }
+
+        .badge-gold {
+            background: rgba(234, 179, 8, 0.18);
+            border: 1px solid rgba(250, 204, 21, 0.7);
+            color: #fde047;
+        }
+
+        .badge-cyan {
+            background: rgba(6, 182, 212, 0.18);
+            border: 1px solid rgba(34, 211, 238, 0.7);
+            color: #67e8f9;
+        }
+
+        .badge-pink {
+            background: rgba(217, 70, 239, 0.2);
+            border: 1px solid rgba(232, 121, 249, 0.7);
+            color: #f0abfc;
+        }
+
+        .game-desc {
+            font-size: 11.5px;
+            color: var(--text-muted);
+            line-height: 1.32;
+            display: -webkit-box;
+            -webkit-line-clamp: 2;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+        }
+
+        .btn-green {
+            background: linear-gradient(180deg, #4ade80 0%, #16a34a 100%);
+            color: #ffffff;
+            font-size: 13px;
+            font-weight: 800;
+            padding: 11px 18px;
+            border-radius: 12px;
+            text-align: center;
+            white-space: nowrap;
+            flex-shrink: 0;
+            border: 1px solid rgba(134, 239, 172, 0.65);
+            box-shadow: 0 0 18px rgba(34, 197, 94, 0.55), inset 0 1px 1px rgba(255, 255, 255, 0.45);
+            cursor: pointer;
+        }
+
+        /* --- Футер --- */
+        .footer {
+            text-align: center;
+            font-size: 11px;
+            color: #7c789e;
+            margin-top: 8px;
+            padding-top: 10px;
+            border-top: 1px solid rgba(255, 255, 255, 0.08);
+        }
+
+        /* --- Toast уведомление --- */
+        .toast {
+            position: fixed;
+            bottom: 28px;
+            left: 50%;
+            transform: translateX(-50%) translateY(110px);
+            background: linear-gradient(135deg, #facc15, #f59e0b);
+            color: #1f1200;
+            padding: 12px 24px;
+            border-radius: 30px;
+            font-size: 13px;
+            font-weight: 800;
+            box-shadow: 0 6px 24px rgba(245, 158, 11, 0.55);
+            transition: transform 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            z-index: 9999;
+            white-space: nowrap;
+        }
+
+        .toast.show {
+            transform: translateX(-50%) translateY(0);
+        }
+    </style>
+</head>
+<body>
+
+<div class="wrapper">
+
+    <!-- VPN Предупреждение -->
+    <div class="vpn-warning">
+        <div class="vpn-left">
+            <span>⚠️</span>
+            <span>Перед игрой обязательно</span>
+        </div>
+        <div class="vpn-right">ВЫКЛЮЧИ VPN</div>
+    </div>
+
+    <!-- Клуб Telegram -->
+    <div class="tg-card">
+        <div class="tg-left">
+            <div class="tg-icon">👑</div>
+            <div class="tg-info">
+                <div class="tg-title-row">
+                    <span class="tg-name">VIP CLUB</span>
+                    <span class="badge-club">ТОП КЛУБ</span>
+                </div>
+                <span class="tg-subtext">Ежедневные заносы, рабочие схемы и закрытый чат</span>
+            </div>
+        </div>
+        <a href="https://t.me/+5490BAxR5DljZmUy" target="_blank" rel="noopener" class="btn-blue">Вступить</a>
+    </div>
+
+    <!-- Промокод -->
+    <div class="promo-section">
+        <div class="promo-label">
+            🔥 Забирай <span class="promo-highlight">+500%</span> к депозиту по промику 👇
+        </div>
+        <button class="promo-btn" onclick="copyPromo('1w_35511')">
+            <span>1w_35511</span>
+            <span>📋</span>
+        </button>
+    </div>
+
+    <!-- Заголовок секции -->
+    <div class="section-header">
+        <div class="sec-title">🔥 ТОП ИГР СЕГОДНЯ</div>
+        <div class="sec-badge">⚡ ОТДАЧА 98%</div>
+    </div>
+
+    <!-- Сетка игр -->
+    <div class="games-list">
+
+        <!-- Игра 1: Falling Pickaxe -->
+        <a href="https://r1iqpj.life/ru/casino/play/v_pixmove:fallingpickaxe?p=lm8q" target="_blank" rel="noopener" class="game-row glow-cyan">
+            <div class="game-left">
+                <div class="game-img-wrap">
+                    <img src="data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAgGBgcGBQgHBwcJCQgKDBQNDAsLDBkSEw8UHRofHh0aHBwgJC4nICIsIxwcKDcpLDAxNDQ0Hyc5PTgyPC4zNDL/2wBDAQkJCQwLDBgNDRgyIRwhMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjL/wAARCAB4AHgDASIAAhEBAxEB/8QAHwAAAQUBAQEBAQEAAAAAAAAAAAECAwQFBgcICQoL/8QAtRAAAgEDAwIEAwUFBAQAAAF9AQIDAAQRBRIhMUEGE1FhByJxFDKBkaEII0KxwRVS0fAkM2JyggkKFhcYGRolJicoKSo0NTY3ODk6Q0RFRkdISUpTVFVWV1hZWmNkZWZnaGlqc3R1dnd4eXqDhIWGh4iJipKTlJWWl5iZmqKjpKWmp6ipqrKztLW2t7i5usLDxMXGx8jJytLT1NXW19jZ2uHi4+Tl5ufo6erx8vP09fb3+Pn6/8QAHwEAAwEBAQEBAQEBAQAAAAAAAAECAwQFBgcICQoL/8QAtREAAgECBAQDBAcFBAQAAQJ3AAECAxEEBSExBhJBUQdhcRMiMoEIFEKRobHBCSMzUvAVYnLRChYkNOEl8RcYGRomJygpKjU2Nzg5OkNERUZHSElKU1RVVldYWVpjZGVmZ2hpanN0dXZ3eHl6goOEhYaHiImKkpOUlZaXmJmaoqOkpaanqKmqsrO0tba3uLm6wsPExcbHyMnK0tPU1dbX2Nna4uPk5ebn6Onq8vP09fb3+Pn6/9oADAMBAAIRAxEAPwDvLvUyQ92/KiFONx/CpgCelaRj1ZLYgAHQAUoFP8th1FAFWiRMUuKeqgnngUoWmAzFGKmSJnOFUk+gpNmOtAEWKTbU6x7mxXSjwbeyeE11+Ib7bzmhlAHMZGME+xzjPrTUbkSmo7nJEU0irEkLK+3HPpTJI2RyjqQwOCD2qS1rqQFQeoBqN4R1X8qtC3ldGdY3KL95gpIX6ntUZGKl2Y9UU6KmmTjcPxorNqxRIowoFdX4N8Pxa5qQimkVI1wWGcM2ewrlgK3fD+oLZ3JDz+QGHyyEZCn3orKTg1EdNrm1PS/FvhPw7Z6OrwItqGOxFC75iw6sO7D1zj9K8nvLNrS5aMncv8LgEBh6iuj1PVL+a4guBcefH5W1XU7gOTmmxT2eoQiORY0ckBnfLA5Pp/WuTCudKNpu50VIRqfDucwEPpxTgtbV1ojx825aRevsfoe9UfssiLuKMBnGSO9ejCUZK6ZxTi4OzPQfhJJai+vLe58tRJGGLtjOB1GT0zmuR8WaSmleIbq3iIMQctGR0KnkYqHSr6fTbtJ4WKY4Y+3pVzxLKt5qQuVJPmoGJPrjmuSGHnDFupfSS/FGzqxlRUeqMGBMyge9fQ/w4sPO8Iw2ssQe3uYpTIjDhhvxj8Rn8q8DhjUSIQc9zx0r3zw48llp+jRRyBWjtSNo/vHDHP5mvSS0PIxcleNzyzxx4Ru/CWtLJECY93mwSYzlc8ZrnLa01Lxh4lIVPNvLqQscAKB3JOOABXpvxbl+329tdAg7JpYOOw4YD9TXN/Du6XSrqe53NHvTDSLj5FBzg56g8flXHjZOlTdRL3rHdgH7X3b6HoSaLYeC/D0dnCyTTyH+7/rpMcs3+yPT0wO9eE+J5bWbWpmtFUAcO6ABXfuQBwB9K73x74xW8uXNpcrI8sSx5QFfKXuMdiTXlz/MSa83LKFRXrVN2ejiqkbKnHoQkZUiilIor1mrnHccBzUiimgVKgyQKpCHoSCCCQRzkVZRwVIYHdjhhx+frVrUNPtbVrZbO8W78yFXfahXYx6rz6VCbd4gPMQjOD+FJJVI3sJycHa5t6HeP/aEMF2++zc5k5yNo9vX69K7vV7mz1x5LDRY7S3trcBHtiufNYDquegHtzXmljL9luVk8tXxwUcZDD0Nbq6rbm6Z1tyqMdwy/wA0bezAZxn1BrhqYWSq862t/X9anUq6nCz3/r+t0Ub3QLyyJJjLoOcqOR9R/hVNwzwIp52k16HZatLcvELmGB7OYYeRlDGM+5XB57N7881vTeEdFksEkiDK0gZpJpkB3jsFz0A7/AXSqeO9mvfV7dUjN0FJpJ2v0PKtFsGutZs7dBuaSdFHHqwr1hrnzDM1mIltpZzuuWfYIGUlWTHfJ5AHUGs6z8GPplyt1p9wr6lGC62rsFaIkfKc9yM59s01bCPTjp9rcxTi6juApLrhZCcMWHrjBGevPauXEYn283KlOyivv67eVkaU6KhFRqRu5f5WM/x1bj7NcWiySMLeZCC4HJKgHp06+/SuEu9Q+x2i2dv8rZy7jv7V1/irVY7gakULM0l1wzEE4BPp9K4e4a1FgFCb7p23M/90dhXbhpTrUoyqu7MJwjRm401ZGVIjzMzKpwTnrmq7KAvOd2emOMV3vh/xBpmjeGL2F4Y3vbksm7ywXVcDGGPQdeK4WbliQOK7HFJGEJuTaa2K5HNFOIoqDUUVZhmeOOSMBSsgAbcoPT0Paq69a9O8P8Aw3tNX0jzTdzrdGNHG0AqpYEkbep7d6wr4mnQSdTqaU6Up35Sp8OtP02e8ku9RhadICuyPA2lj/ez24rtviKLPU9EWWxgiYJMqCZIQmQAflHtXDal4M17wyxnVGkt8ZFxbklce46j8aba+J74xeRdzNMinOyQ5B46100sTSqQvB3OCthqqqXZgoqqB18wMcntjtVrBldpGOWJyT6mpblEF0LmFQI2bdgHha2ks4p7OPUoFWWJX2srDGecYOO+aynWjF6nZTpOS0Kj20mm3qW8sgZPkkJjOQVIByPfBroLbVLy3dJYZ4p4IWLKCOCF6b1688GsHyZHYHaWCKMn0GcD+daOkpMk2Yo0dijZVxkbe+cfSuDFQU6bmnqlr5nXQlyzUZK66eXoel6XqVtqemSXRlt7a5ZsiKTADse+49e47HNLe3os7C4u9Q8u502GIOqzIM7j91Qeuc/1rgLe4lntF8u4Wx80GVYm/iXO3cDjgZFUtbubu2tbGwMkkiyTieRCxYEjIXr+NedWpU5KEFDlfXzNaEZ885c949PIoalcW0tpcbtOht2l/eRbHJK8+hJwOvWuaVYPNImWRgUOAmAd2OPqM1q3E0k7SyzEtNK25ifrWjpvhx57wM86TQRqu91J2rxnGT6flmvXozVGjZnNWhz1boi8O/DrVvEGybZ9mtDyZ5RwR/sjq38veul1X4e+H7LS/s8kk0d1jcs4bfI3oSnTb+X1ro7vxhBp2gSw2l5Gky7Y8uQTGv8Aseo/lXlWteLppRJDZO67z887nMj/AI9v515kamMxVS8Xypf1r3Onko0Y+9qcpe2kljeTWswHmRMVbHSioXJZiSSSTkk0V7yvbU8576CLXXaP4slgmiN0HYoAqzQuUdQOnt/KuajsLlwD5ZUernFX7fSt33pwSOyDNZ1aMKqtNF06sqbvE9v0fxrp95YPHcXizxCNt3mAJKMjH/Aq4HVtCWbM2nypNGhP7sHBX14rK0/w5PNBJJE0ksykeXCICd/1PQV2mm6ZL4f0karrEM0I3bYoF/jPv6KK8unh4YWTdOXyOxzdVLmicx9lhNskkEUse1P36ykFcj+Ie3tWvYWd29qsSSMYtwBjxnBHSrd1NP4h090hMNsZf9WoxGr89M96uaTYO0Bhu4GtbyFlQK6nDjgZ+lVVrRUPe3RpTovm02Ll14diSCOSPIMv7wMc42nGVI9mBqqtkLe2mt4rqKGW5G2QhWdxH1IAA4z3zjivS7TTIzoEcMiYeMcBuq+o/OsPVtHcNI0dyf325XYDLOpxlQPQ4xUUKFTEUW0/Tz9TmxONp0ayg16nIT2/29XsX+XTrE+a5C53R4DLnuSSc1ztvbXl4yooHlFisEciq2xSc4yfr+ZrtTa/abSKzLFIVx9oKqcyFeAuccgAD8celZ91ZrEksBgKy5A3lsrEg7e5/w5699SUHdnb9Y+qPmq7y+48+SIRF13Zyeo70ySFSdxXccd62L3R5be8aFJlySQpIxk4+6fQ1jXkMke1MuJACJFYfdOe3tjFRJWV2jp5lKPMtiGBitwq7eM0Uy1Ui4UE96KmDuioPQsTx77xwByW7itbSwNNuUncdffH5e/SqM+ftsgw33vSrVpI0oO5gqBiFVv4e351MGk79TKjokzuNRsYfEelyTac6rdsytLGRjeeeg7Go47q6i1NbSezlkhMMShAmRgAZ6dOc1zCawLGFjIm9Q5QlG2lR7Ec+9TP4qvmt1QSvd2x6FmO4D2ZcH8DWlZU6sbSdjDMMNGvaadpfgddqPg6HUhZpbOgnCN+6kI3Lzn1yPpWRL4aEK+VDuuJR1cEqn4cZP17Vzi68IpPNhnubeXcGBzuAI79q1n8TW2rxqb67ltLpD80kKZD+5HY1zJOOiZ4jhXw9km7eX9XNe18FC+ti6kQSqMku++Nh6g8Vej07SdDtmEsoluXAyij8gAcdTyfpXI3niyZ7dbKwMgtF7uPmmbuzY6fSsmS5v7hRlnVAcAscjPc1jV10chRpVqrvNv56nYaprsdwoS4kEVuucKVIOAMcDn+VZ8evvY2s505PssZXC8YeRsdz1965aU21lua5k3tj5VH3m+g/qajs737XqUdzdIvkxHKQ9VH+J96qjKNNWgrI9Om/YRbiv8y1LLqcwaKaykeJjlgDgH3OeDXReH9LGjyyy6hLImOdipnA6jnI557VMuoaDERcqwGDudJBucn2PTHvVG78Z3N5MSzl0z8sMag7R2G5hx+FW1zM46tWtinywVl1v/AF+Rd0/Tjda7fwFwbVNs7TsMBQRnJ9Dg4xWFrz297qk0sHK5xyefypt94humT7MHVGkYExR8hR6t3JPvUVxJKqC5OwNxuULjcPSuqVRcnJE96iuSjGne9ijAm25QDB57CirETA3i/Kw57rRSp7GkEQ3FwHdJlyRIiuMD1FEUkkdwZo4tyNy65Gc+oqhpk4u7D7KT++gBKD+8nX9D+h9qsWVykN0vnlzEDlwo6j0FYwdzlpP7LN2G3h1i3OGKuPlxjkexFY8ukXlncf6DKHJPOwgr+IPFadjrgt4tn2aCQbw2ZVLHjt9Klt5Jb26fZcKmQ0mJB8qgAnAxzitXGEla+p1csJJJbmMbm+gKi4sDlehXj9DkUo1WNQwNnLz1+VSa1P7Sng+9CsnIUCN8Ek+xqz/aMfSayYMf9lW/ka5nRgzB0IMwW1xlwY7OXcBgHhf5Cqcuo6jccRJ5fP8AApJ/M10kNza7nkltnRmYkL5bbVHbpx71J/aemQs2CFc9VCsCfzoVGCHGhBHLQ2eoyNua0aQnqSCCfxrTgtrxAFOmg+24c/rWy91aSR/6q4II5+Rsj6VAmoGNFP2aTzFPZVAPv1pypRsN0afUg/svVDGHi0kvxnhgc1SNnqcjiFwtqOnA5+mey/KvSPDXjXS1tZIr9Ps1xG3AcZDfXH+eapeL9Z0q7jT7LeLNdOyurQKV2L3BJ5ry6WLaxPsJ03vubLC01HmRyEOjwacA0uWlJ4LdSfYVVnklmlV5FZYV5CZ5J7Ej+laj63G0qtPbxqBJvZ4V2tjuPSsK4ukMjIhLKTwx4r25qCXusmfKl7pNHcqrNKcgIjMcj0FFZ2pzi2s/swP72bBb/ZT/AOv/ACorKU3HRGbm1ojFjkeGRZI2KOpyrDqDW3FqVreLi5xbzd3A+Rvy+7/Kiisk7GEop6llYJDzE6Sr6o4NOBuYCXAdCO4oorRNmUa0riBrhpfNdWDHsP4c1OJXHY/lRRTTNVUbHefMOmaZ9olW6DYbPl4z+JooplqTJftEvvTDNId4f0oop2NLsgk85mLKmTjBBGQwpo81l/dxlQfRcUUU1FDsNaNwMzSKi/7bgVWl1K2tVItgJpezEfIv+P8AKiipm+XYUvd2Md3eWRpJGLOxySepNFFFYmZ//9k=" alt="Falling Pickaxe" class="game-img">
+                </div>
+                <div class="game-info">
+                    <div class="game-title-row">
+                        <span class="game-title">Falling Pickaxe</span>
+                        <span class="badge-tag badge-fire">🔥 ХИТ</span>
+                    </div>
+                    <span class="game-desc">Лови золотые слитки и забирай крупные иксы</span>
+                </div>
+            </div>
+            <div class="btn-green">Играть</div>
+        </a>
+
+        <!-- Игра 2: Lucky Jet -->
+        <a href="https://r1iqpj.life/ru/casino/play/v_1wingames:luckyjet?p=lm8q" target="_blank" rel="noopener" class="game-row glow-gold">
+            <div class="game-left">
+                <div class="game-img-wrap">
+                    <img src="data:image/jpeg;base64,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#f2fUFTmS5uHmYn/aYmqeOak2mnxwvNIqIpZ3OAAOSTXWkaWIQvNIcnrViSFonaN1KupIYHqCKYVp2E0RooLDcSB6gZpwQ46Vcs7KS7njhhjZ5HO1VUZJPoBXcWXgOGN4I9RuCZpuBFA2QnOPmbB5+n51pyPlcrbfMqFGU/hR56E5rRtkgtrRrl1M0x+WNAOIz/eb39B+Nbvi7wqvh7U2hhmE8GcBwc4OAcfr/OqOk2Ul9Bc28YBITfywVR2JJP5fjUKUZU+dPQSpvm5bamXbtcTzoLe0jk3MBgjgknHJrtbD4c6lcsWj1XT7K4mGRaBmw3pj/wAsKwtH0x7bUbiEwNJewJkliQkLHow/ve3bnNT6fLc6x4jEE4iijllBaZ1x5YHcPnd+tefyVKs+WmzaKjGN5xKus+Htb8K6gsV9blQ3McsfzRv9D+PQ1LLMl54fnfyy0xnV5JAcj0J/UD3r0+18b2GkW97YX+oyaoLaTbDcKoPmLjpnuRzyfzrgdajs7m8u59KZo7G+cTeWVxsx1GBwPm3H8q0wqqe15JrYU4xteLOXjUF9uR9atz2ccN06RTLcRg4EiggN+dSLpDqrS5OxRnj0qRp44YxGFUrjlgOc16aVtGZRh1Yml37aXq9neREq9vOkoI9mBorPnYZ46UVnOCk9RNoqKuTipUXbgjgjkEU4wkHFTRwcZY4FEUaWsVmUkk9Se5pUhLnFaltawzzKWYiIN+8I6gd8fhWtpGkDXdeEUMQhhlkOFAyI4+/5CrjC8rDUObY67wh4eFlpUfmEQSTI013NgF0TA8uMdxkfN2zn2rrfCR065tzHbiLzbdyUVjhzz2zweR61iXl1cabYОряет" alt="Lucky Jet" class="game-img">
+                </div>
+                <div class="game-info">
+                    <div class="game-title-row">
+                        <span class="game-title">Lucky Jet</span>
+                        <span class="badge-tag badge-gold">⚡ ТОП</span>
+                    </div>
+                    <span class="game-desc">Успей забрать кэш на пике икса с Джо</span>
+                </div>
+            </div>
+            <div class="btn-green">Играть</div>
+        </a>
+
+        <!-- Игра 3: Viper Royale -->
+        <a href="https://r1iqpj.life/ru/casino/play/v_viperroyale:viperroyale?p=lm8q" target="_blank" rel="noopener" class="game-row glow-cyan">
+            <div class="game-left">
+                <div class="game-img-wrap">
+                    <img src="data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAgGBgcGBQgHBwcJCQgKDBQNDAsLDBkSEw8UHRofHh0aHBwgJC4nICIsIxwcKDcpLDAxNDQ0Hyc5PTgyPC4zNDL/2wBDAQkJCQwLDBgNDRgyIRwhMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjL/wAARCAB4AHgDASIAAhEBAxEB/8QAHwAAAQUBAQEBAQEAAAAAAAAAAAECAwQFBgcICQoL/8QAtRAAAgEDAwIEAwUFBAQAAAF9AQIDAAQRBRIhMUEGE1FhByJxFDKBkaEII0KxwRVS0fAkM2JyggkKFhcYGRolJicoKSo0NTY3ODk6Q0RFRkdISUpTVFVWV1hZWmNkZWZnaGlqc3R1dnd4eXqDhIWGh4iJipKTlJWWl5iZmqKjpKWmp6ipqrKztLW2t7i5usLDxMXGx8jJytLT1NXW19jZ2uHi4+Tl5ufo6erx8vP09fb3+Pn6/8QAHwEAAwEBAQEBAQEBAQAAAAAAAAECAwQFBgcICQoL/8QAtREAAgECBAQDBAcFBAQAAQJ3AAECAxEEBSExBhJBUQdhcRMiMoEIFEKRobHBCSMzUvAVYnLRChYkNOEl8RcYGRomJygpKjU2Nzg5OkNERUZHSElKU1RVVldYWVpjZGVmZ2hpanN0dXZ3eHl6goOEhYaHiImKkpOUlZaXmJmaoqOkpaanqKmqsrO0tba3uLm6wsPExcbHyMnK0tPU1dbX2Nna4uPk5ebn6Onq8vP09fb3+Pn6/9oADAMBAAIRAxEAPwDxeKKSeVYokLyOcKoHJNagtraWDu/eL90D92vtx6/X9KKfG0T7gMncvUVqo88WiJS5WmiW0WK6gVvNbNVIUMbHceexooqdY6itZ6E32We4gZtwIidR0/I1f/st76zS7E/IymMfKAOOn40UU4rS5VWV5uKIsW1tC0bSbyD8vOMmqMuo6lcHERZPQhST+fNFFZVXK2gqKUt0Uksb6RizgknncTyPrWnDZXMIG60V/dWwfzGKKKKSTV2W3Z2RH9kvICSLXIPZVyR9R0P5VUkf7W7WtwCkoGFbHAbtkfpiiirlFJXRCbctSggby1OOhOfeiiist9TW9gooopDuf//Z" alt="Viper Royale" class="game-img">
+                </div>
+                <div class="game-info">
+                    <div class="game-title-row">
+                        <span class="game-title">Viper Royale</span>
+                        <span class="badge-tag badge-cyan">НОВИНКА</span>
+                    </div>
+                    <span class="game-desc">Побеждай на арене и забирай банк соперников</span>
+                </div>
+            </div>
+            <div class="btn-green">Играть</div>
+        </a>
+
+        <!-- Игра 4: Subway Surfing -->
+        <a href="https://r1iqpj.life/?open=register&p=lm8q" target="_blank" rel="noopener" class="game-row glow-pink">
+            <div class="game-left">
+                <div class="game-img-wrap">
+                    <img src="data:image/jpeg;base64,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" alt="Subway Surfing" class="game-img">
+                </div>
+                <div class="game-info">
+                    <div class="game-title-row">
+                        <span class="game-title">Subway Surfing</span>
+                        <span class="badge-tag badge-pink">ХИТ</span>
+                    </div>
+                    <span class="game-desc">Собирай бонусы на скорости и умножай банк</span>
+                </div>
+            </div>
+            <div class="btn-green">Играть</div>
+        </a>
+
+    </div>
+
+    <!-- Подвал -->
+    <footer class="footer">
+        18+ • Контролируйте банк и играйте ответственно
+    </footer>
+
+</div>
+
+<!-- Уведомление -->
+<div class="toast" id="toast">🔥 Промокод 1w_35511 скопирован!</div>
+
+<script>
+    function showToast() {
+        const toast = document.getElementById('toast');
+        toast.classList.add('show');
+        setTimeout(() => toast.classList.remove('show'), 2200);
+    }
+
+    function copyPromo(text) {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(text).then(showToast).catch(() => fallbackCopy(text));
+        } else {
+            fallbackCopy(text);
+        }
+    }
+
+    function fallbackCopy(text) {
+        const input = document.createElement('textarea');
+        input.value = text;
+        input.style.position = 'fixed';
+        input.style.opacity = '0';
+        document.body.appendChild(input);
+        input.select();
+        try {
+            document.execCommand('copy');
+            showToast();
+        } catch (e) {
+            alert('Промокод: ' + text);
+        }
+        document.body.removeChild(input);
+    }
+</script>
+
+</body>
+</html>
